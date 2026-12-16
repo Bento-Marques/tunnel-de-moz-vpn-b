@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tunnel de Moz VPN | Fast • Secure • Connected</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                            950: '#0f172a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-blue-600 selection:text-white flex flex-col min-h-screen">
+
+    <!-- Notificação Flutuante (Toast) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Barra de Navegação -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logótipo -->
+                <div class="flex items-center gap-3 cursor-pointer" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-blue-800 flex items-center justify-center text-white shadow-md shadow-blue-500/30">
+                        <i class="fa-solid fa-shield-halved text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="font-extrabold text-lg tracking-tight text-slate-900 block leading-none" id="nav-brand-name">TUNNEL DE MOZ VPN</span>
+                        <span class="text-[10px] font-bold tracking-widest text-blue-600 uppercase">Fast • Secure • Connected</span>
+                    </div>
+                </div>
+
+                <!-- Links de Navegação Desktop -->
+                <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+                    <a href="#ficheiros" class="hover:text-blue-600 transition-colors">Ficheiros VPN</a>
+                    <a href="#apps" class="hover:text-blue-600 transition-colors">Aplicações Play Store</a>
+                    <a href="#suporte" class="hover:text-blue-600 transition-colors">Suporte ADM</a>
+                </nav>
+
+                <!-- Botões de Ação -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button onclick="contactAdminGeneral()" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-semibold shadow-sm transition-all">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>ADM Bento</span>
+                    </button>
+                    <button onclick="openAdminModal()" id="btn-admin-header" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold shadow-sm transition-all">
+                        <i class="fa-solid fa-lock text-xs text-blue-400"></i>
+                        <span id="admin-btn-label">Painel ADM</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Secção Hero -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-blue-950 via-blue-900 to-blue-800 text-white py-14 sm:py-20">
+        <!-- Padrão Decorativo -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none">
+            <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-blue-400 blur-3xl"></div>
+            <div class="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-cyan-400 blur-3xl"></div>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-800/70 border border-blue-400/30 text-blue-200 text-xs font-semibold tracking-wider uppercase mb-6">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                FAST • SECURE • CONNECTED
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-4 leading-tight">
+                Os teus ficheiros VPN <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-blue-200">num só lugar!</span>
+            </h1>
+            <p class="max-w-2xl mx-auto text-base sm:text-lg text-blue-100/90 mb-8">
+                Encontra, compra e descarrega ficheiros de configuração VPN legítimos e seguros para Vodacom e Tmcel de forma simples e rápida.
+            </p>
+
+            <!-- Barra de Pesquisa Principal -->
+            <div class="max-w-2xl mx-auto mb-10">
+                <div class="relative flex items-center bg-white rounded-2xl shadow-xl p-1.5 focus-within:ring-4 focus-within:ring-blue-400/40 transition-all">
+                    <div class="pl-4 pr-2 text-slate-400">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+                    <input type="text" id="search-input" oninput="filterFiles()" placeholder="Pesquisar por servidor, aplicação (Dark Tunnel, HTTP Injector...) ou operadora..." class="w-full py-2.5 px-2 text-slate-800 placeholder-slate-400 text-sm sm:text-base focus:outline-none bg-transparent">
+                    <button onclick="clearFilters()" id="clear-search-btn" class="hidden px-3 py-1.5 text-xs font-semibold text-slate-500 hover:text-slate-800">
+                        Limpar
+                    </button>
+                </div>
+            </div>
+
+            <!-- Destaques / Estatísticas Rápidas -->
+            <div class="grid grid-cols-3 gap-3 sm:gap-6 max-w-xl mx-auto">
+                <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-3 sm:p-4">
+                    <div class="text-red-400 font-extrabold text-base sm:text-xl">Vodacom</div>
+                    <div class="text-xs text-blue-200 mt-0.5" id="stat-vodacom-count">0 ficheiros</div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-3 sm:p-4">
+                    <div class="text-amber-300 font-extrabold text-base sm:text-xl">Tmcel</div>
+                    <div class="text-xs text-blue-200 mt-0.5" id="stat-tmcel-count">0 ficheiros</div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-3 sm:p-4">
+                    <div class="text-cyan-300 font-extrabold text-base sm:text-xl" id="stat-total-downloads">0</div>
+                    <div class="text-xs text-blue-200 mt-0.5">Downloads Totais</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Espaço Publicitário (Google AdSense - Topo) -->
+    <div id="adsense-top-wrapper" class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 mt-6 hidden">
+        <div id="adsense-top-container" class="bg-white border border-slate-200 rounded-2xl p-4 text-center overflow-hidden shadow-sm"></div>
+    </div>
+
+    <!-- Conteúdo Principal -->
+    <main class="flex-grow max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10">
+
+        <!-- Secção de Filtros e Ficheiros -->
+        <section id="ficheiros" class="mb-16">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-900">Catálogo de Configurações VPN</h2>
+                    <p class="text-sm text-slate-500">Filtra por operadora, aplicação ou tipo de acesso (Gratuito / VIP).</p>
+                </div>
+
+                <!-- Filtro de Operadora e Preço -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="setOperatorFilter('ALL')" data-op="ALL" class="op-btn px-4 py-2 rounded-xl text-sm font-semibold bg-blue-600 text-white shadow-sm transition-all">
+                        Todas Operadoras
+                    </button>
+                    <button onclick="setOperatorFilter('Vodacom')" data-op="Vodacom" class="op-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-red-400 hover:text-red-600 transition-all">
+                        <span class="inline-block w-2 h-2 rounded-full bg-red-600 mr-1.5"></span>Vodacom
+                    </button>
+                    <button onclick="setOperatorFilter('Tmcel')" data-op="Tmcel" class="op-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-amber-400 hover:text-amber-600 transition-all">
+                        <span class="inline-block w-2 h-2 rounded-full bg-amber-500 mr-1.5"></span>Tmcel
+                    </button>
+                    <select id="price-filter" onchange="filterFiles()" class="px-3.5 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="ALL">Todos (Grátis & Pagos)</option>
+                        <option value="FREE">Apenas Gratuitos</option>
+                        <option value="PAID">Apenas Pagos (VIP)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Categorias por Aplicação -->
+            <div class="flex items-center gap-2 overflow-x-auto pb-3 mb-6 no-scrollbar" id="app-category-bar">
+                <button onclick="setAppFilter('ALL')" data-app="ALL" class="app-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-white transition-all">
+                    Todas Aplicações
+                </button>
+                <button onclick="setAppFilter('Dark Tunnel')" data-app="Dark Tunnel" class="app-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-blue-50 transition-all">
+                    Dark Tunnel
+                </button>
+                <button onclick="setAppFilter('Astro VPN')" data-app="Astro VPN" class="app-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-blue-50 transition-all">
+                    Astro VPN
+                </button>
+                <button onclick="setAppFilter('WyrVPN Lite')" data-app="WyrVPN Lite" class="app-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-blue-50 transition-all">
+                    WyrVPN Lite
+                </button>
+                <button onclick="setAppFilter('HTTP Injector')" data-app="HTTP Injector" class="app-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-blue-50 transition-all">
+                    HTTP Injector
+                </button>
+                <button onclick="setAppFilter('BD NET')" data-app="BD NET" class="app-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-blue-50 transition-all">
+                    BD NET
+                </button>
+                <button onclick="setAppFilter('TLS Tunnel')" data-app="TLS Tunnel" class="app-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-blue-50 transition-all">
+                    TLS Tunnel
+                </button>
+            </div>
+
+            <!-- Grelha de Ficheiros VPN -->
+            <div id="files-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Os cartões são injetados via JavaScript -->
+            </div>
+
+            <!-- Estado Vazio -->
+            <div id="empty-state" class="hidden bg-white rounded-2xl border border-slate-200 p-12 text-center">
+                <div class="w-16 h-16 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mx-auto mb-4 text-2xl">
+                    <i class="fa-solid fa-folder-open"></i>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 mb-1">Nenhum ficheiro encontrado</h3>
+                <p class="text-sm text-slate-500 mb-4">Tenta ajustar os filtros de pesquisa, operadora ou aplicação.</p>
+                <button onclick="clearFilters()" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition-all">
+                    Mostrar Todos os Ficheiros
+                </button>
+            </div>
+        </section>
+
+        <!-- Secção: Aplicações Oficiais na Google Play Store -->
+        <section id="apps" class="mb-16">
+            <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Ferramentas Necessárias</span>
+                        <h2 class="text-2xl font-bold text-slate-900">Descarregar Aplicações VPN</h2>
+                    </div>
+                    <p class="text-sm text-slate-500">Instala o cliente oficial na Google Play Store antes de importar o ficheiro.</p>
+                </div>
+
+                <div id="playstore-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- Links da Play Store renderizados via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Secção: Suporte / Compra Direta WhatsApp -->
+        <section id="suporte" class="bg-gradient-to-r from-blue-700 to-blue-900 rounded-3xl p-6 sm:p-10 text-white shadow-lg flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="max-w-xl">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold mb-3">
+                    <i class="fa-solid fa-headset"></i> Atendimento Direto
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">Precisas de um ficheiro VIP ou ajuda na configuração?</h2>
+                <p class="text-blue-100 text-sm sm:text-base">
+                    Fala diretamente com o <strong>ADM Bento</strong> pelo WhatsApp para adquirir configurações exclusivas de alta velocidade ou tirar dúvidas.
+                </p>
+            </div>
+            <div class="shrink-0 w-full md:w-auto">
+                <button onclick="contactAdminGeneral()" class="w-full md:w-auto inline-flex items-center justify-center gap-3 px-6 py-4 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-base shadow-xl transition-all transform hover:-translate-y-0.5">
+                    <i class="fa-brands fa-whatsapp text-2xl"></i>
+                    <div class="text-left">
+                        <span class="block leading-none">Contactar ADM Bento</span>
+                        <span class="text-xs font-semibold opacity-80" id="cta-admin-phone">+258 83 522 5410</span>
+                    </div>
+                </button>
+            </div>
+        </section>
+
+        <!-- Espaço Publicitário (Google AdSense - Rodapé) -->
+        <div id="adsense-bottom-wrapper" class="mt-10 hidden">
+            <div id="adsense-bottom-container" class="bg-white border border-slate-200 rounded-2xl p-4 text-center overflow-hidden shadow-sm"></div>
+        </div>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="bg-slate-900 text-slate-400 border-t border-slate-800 py-10 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center text-white">
+                    <i class="fa-solid fa-shield-halved text-sm"></i>
+                </div>
+                <div>
+                    <span class="text-white font-bold text-sm block" id="footer-brand-name">Tunnel de Moz VPN</span>
+                    <span class="text-xs text-slate-500">Configurações VPN seguras para ligações autorizadas.</span>
+                </div>
+            </div>
+            <div class="text-xs text-slate-500 text-center sm:text-right">
+                <p>&copy; 2026 Tunnel de Moz VPN. Todos os direitos reservados.</p>
+                <p class="mt-1">Contacto Oficial ADM: <span class="text-slate-300 font-medium" id="footer-admin-phone">835225410</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL: PAINEL DE ADMINISTRAÇÃO (LOGIN & GESTÃO COMPLETA)              -->
+    <!-- ===================================================================== -->
+    <div id="admin-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-950/75 backdrop-blur-sm p-4 sm:p-6">
+        <div class="min-h-full flex items-center justify-center">
+            
+            <!-- ECRÃ 1: LOGIN DO ADMINISTRADOR -->
+            <div id="admin-login-box" class="bg-white w-full max-w-md rounded-3xl shadow-2xl border border-slate-200 overflow-hidden">
+                <div class="bg-gradient-to-r from-blue-900 to-blue-700 p-6 text-white flex justify-between items-center">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center">
+                            <i class="fa-solid fa-user-shield text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg leading-tight">Painel ADM • Privado</h3>
+                            <p class="text-xs text-blue-200">Acesso restrito ao administrador</p>
+                        </div>
+                    </div>
+                    <button onclick="closeAdminModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <form onsubmit="handleAdminLogin(event)" class="p-6 space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Utilizador</label>
+                        <input type="text" id="login-username" value="Tunnel de Moz Vpn" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Palavra-passe</label>
+                        <input type="password" id="login-password" placeholder="Introduz a palavra-passe do ADM" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600">
+                        <p class="text-[11px] text-slate-400 mt-1.5">
+                            <i class="fa-solid fa-lock text-blue-500 mr-1"></i>
+                            Acesso protegido por palavra-passe única do administrador.
+                        </p>
+                    </div>
+                    <div id="login-error" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-red-600 text-xs font-medium"></div>
+                    <button type="submit" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md transition-all">
+                        Entrar no Painel ADM
+                    </button>
+                </form>
+            </div>
+
+            <!-- ECRÃ 2: DASHBOARD COMPLETO DO ADMINISTRADOR -->
+            <div id="admin-dashboard-box" class="hidden bg-white w-full max-w-5xl rounded-3xl shadow-2xl border border-slate-200 overflow-hidden my-4">
+                <!-- Cabeçalho do Painel -->
+                <div class="bg-slate-900 text-white px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center">
+                            <i class="fa-solid fa-sliders"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-base sm:text-lg leading-tight">Painel de Administração</h3>
+                            <p class="text-xs text-slate-400">Gestão de Ficheiros, Estatísticas, AdSense e Definições</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="logoutAdmin()" class="px-3.5 py-2 rounded-xl bg-red-500/20 hover:bg-red-500/30 text-red-300 text-xs font-semibold transition-colors">
+                            <i class="fa-solid fa-right-from-bracket mr-1"></i> Terminar Sessão
+                        </button>
+                        <button onclick="closeAdminModal()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-slate-300 transition-colors">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Abas de Navegação do ADM -->
+                <div class="bg-slate-100 px-6 pt-3 border-b border-slate-200 flex gap-2 overflow-x-auto">
+                    <button onclick="switchAdminTab('files')" data-tab="files" class="adm-tab px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold bg-white text-blue-600 border-t border-x border-slate-200">
+                        <i class="fa-solid fa-file-arrow-up mr-1.5"></i> Ficheiros VPN
+                    </button>
+                    <button onclick="switchAdminTab('stats')" data-tab="stats" class="adm-tab px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900">
+                        <i class="fa-solid fa-chart-line mr-1.5"></i> Estatísticas
+                    </button>
+                    <button onclick="switchAdminTab('adsense')" data-tab="adsense" class="adm-tab px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900">
+                        <i class="fa-solid fa-rectangle-ad mr-1.5"></i> Google AdSense
+                    </button>
+                    <button onclick="switchAdminTab('settings')" data-tab="settings" class="adm-tab px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900">
+                        <i class="fa-solid fa-gear mr-1.5"></i> Definições & Play Store
+                    </button>
+                </div>
+
+                <!-- Conteúdo das Abas -->
+                <div class="p-6 max-h-[75vh] overflow-y-auto">
+                    
+                    <!-- ABA 1: ADICIONAR E EDITAR FICHEIROS -->
+                    <div id="tab-files" class="adm-tab-content space-y-8">
+                        <!-- Formulário de Adição/Edição -->
+                        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200">
+                            <div class="flex items-center justify-between mb-4">
+                                <h4 class="font-bold text-slate-900 text-base" id="file-form-title">Adicionar Novo Ficheiro VPN</h4>
+                                <button type="button" id="cancel-edit-btn" onclick="resetFileForm()" class="hidden text-xs font-semibold text-slate-500 hover:text-slate-800">
+                                    Cancelar Edição
+                                </button>
+                            </div>
+
+                            <form id="vpn-file-form" onsubmit="saveVpnFile(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                                <input type="hidden" id="edit-file-id">
+                                
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-600 mb-1">Nome do Ficheiro / Servidor *</label>
+                                    <input type="text" id="f-title" placeholder="Ex: Vodacom Ultra Fast #01" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-600 mb-1">Operadora *</label>
+                                    <select id="f-operator" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                        <option value="Vodacom">Vodacom</option>
+                                        <option value="Tmcel">Tmcel</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-600 mb-1">Aplicação VPN *</label>
+                                    <select id="f-app" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                        <option value="Dark Tunnel">Dark Tunnel</option>
+                                        <option value="Astro VPN">Astro VPN</option>
+                                        <option value="WyrVPN Lite">WyrVPN Lite</option>
+                                        <option value="HTTP Injector">HTTP Injector</option>
+                                        <option value="BD NET">BD NET</option>
+                                        <option value="TLS Tunnel">TLS Tunnel</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-600 mb-1">Tipo de Acesso *</label>
+                                    <select id="f-type" onchange="togglePriceInput()" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                        <option value="FREE">Gratuito (Download Direto)</option>
+                                        <option value="PAID">Pago (Compra via WhatsApp)</option>
+                                    </select>
+                                </div>
+
+                                <div id="price-input-wrapper" class="hidden">
+                                    <label class="block text-xs font-bold text-slate-600 mb-1">Preço (MZN) *</label>
+                                    <input type="number" id="f-price" min="1" placeholder="Ex: 50" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-600 mb-1">Validade / Protocolo</label>
+                                    <input type="text" id="f-validity" placeholder="Ex: 7 Dias • SSH / SSL" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                </div>
+
+                                <div class="sm:col-span-2 lg:col-span-3">
+                                    <label class="block text-xs font-bold text-slate-600 mb-1">Descrição do Ficheiro *</label>
+                                    <textarea id="f-desc" rows="2" required placeholder="Descreve a velocidade, estabilidade e instruções de uso..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white"></textarea>
+                                </div>
+
+                                <!-- Upload de Ficheiro Real ou Conteúdo de Configuração -->
+                                <div class="sm:col-span-2 lg:col-span-3 bg-white p-4 rounded-xl border border-dashed border-blue-300">
+                                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                        <div>
+                                            <label class="block text-xs font-bold text-blue-900">Anexar Ficheiro de Configuração (.dark, .ehi, .tls, .astro, .txt, etc.)</label>
+                                            <p class="text-[11px] text-slate-500">Para ficheiros gratuitos, os utilizadores poderão descarregar este arquivo diretamente.</p>
+                                        </div>
+                                        <input type="file" id="f-upload" onchange="handleFileUpload(event)" class="text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
+                                    </div>
+                                    <div id="uploaded-file-badge" class="hidden mt-2 text-xs text-emerald-700 font-semibold"></div>
+                                </div>
+
+                                <div class="sm:col-span-2 lg:col-span-3 flex justify-end">
+                                    <button type="submit" class="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-sm transition-all">
+                                        <i class="fa-solid fa-floppy-disk mr-1.5"></i> Guardar Ficheiro
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Lista de Ficheiros Existentes para Editar/Eliminar -->
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-base mb-3">Ficheiros Publicados (<span id="adm-files-count">0</span>)</h4>
+                            <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+                                <table class="w-full text-left border-collapse text-sm">
+                                    <thead class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+                                        <tr>
+                                            <th class="py-3 px-4">Ficheiro</th>
+                                            <th class="py-3 px-4">Operadora</th>
+                                            <th class="py-3 px-4">App</th>
+                                            <th class="py-3 px-4">Preço</th>
+                                            <th class="py-3 px-4">Downloads</th>
+                                            <th class="py-3 px-4 text-right">Ações</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="adm-files-table" class="divide-y divide-slate-100">
+                                        <!-- Linhas geradas via JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ABA 2: ESTATÍSTICAS -->
+                    <div id="tab-stats" class="adm-tab-content hidden space-y-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                            <div class="bg-blue-50 border border-blue-100 p-5 rounded-2xl">
+                                <span class="text-xs font-bold text-blue-600 uppercase">Total de Downloads</span>
+                                <div class="text-3xl font-extrabold text-slate-900 mt-1" id="adm-stat-downloads">0</div>
+                            </div>
+                            <div class="bg-emerald-50 border border-emerald-100 p-5 rounded-2xl">
+                                <span class="text-xs font-bold text-emerald-600 uppercase">Ficheiros Gratuitos</span>
+                                <div class="text-3xl font-extrabold text-slate-900 mt-1" id="adm-stat-free">0</div>
+                            </div>
+                            <div class="bg-amber-50 border border-amber-100 p-5 rounded-2xl">
+                                <span class="text-xs font-bold text-amber-600 uppercase">Ficheiros Pagos (VIP)</span>
+                                <div class="text-3xl font-extrabold text-slate-900 mt-1" id="adm-stat-paid">0</div>
+                            </div>
+                            <div class="bg-purple-50 border border-purple-100 p-5 rounded-2xl">
+                                <span class="text-xs font-bold text-purple-600 uppercase">Cliques Compra WhatsApp</span>
+                                <div class="text-3xl font-extrabold text-slate-900 mt-1" id="adm-stat-whatsapp">0</div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white border border-slate-200 rounded-2xl p-5">
+                            <h4 class="font-bold text-slate-900 mb-4">Desempenho por Aplicação</h4>
+                            <div id="app-stats-bars" class="space-y-3">
+                                <!-- Barras de estatísticas geradas via JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ABA 3: GOOGLE ADSENSE -->
+                    <div id="tab-adsense" class="adm-tab-content hidden space-y-5">
+                        <div class="bg-blue-50 border border-blue-200 rounded-2xl p-4 text-xs text-blue-900">
+                            <i class="fa-solid fa-circle-info mr-1.5 font-bold"></i>
+                            Cola abaixo os blocos de código HTML/JavaScript fornecidos pelo <strong>Google AdSense</strong> ou banners promocionais. Eles serão exibidos automaticamente nas áreas reservadas da página inicial.
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-700 mb-1.5">Bloco de Anúncio Superior (Abaixo do Banner Principal)</label>
+                            <textarea id="ads-top-code" rows="4" placeholder="<!-- Cola aqui o código HTML/Script do Google AdSense -->" class="w-full p-3.5 rounded-xl border border-slate-300 font-mono text-xs bg-slate-50"></textarea>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-700 mb-1.5">Bloco de Anúncio Inferior (Acima do Rodapé)</label>
+                            <textarea id="ads-bottom-code" rows="4" placeholder="<!-- Cola aqui o código HTML/Script do Google AdSense -->" class="w-full p-3.5 rounded-xl border border-slate-300 font-mono text-xs bg-slate-50"></textarea>
+                        </div>
+
+                        <div class="flex justify-end">
+                            <button onclick="saveAdsenseSettings()" class="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-sm">
+                                Guardar Códigos AdSense
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ABA 4: DEFINIÇÕES GERAIS & LINKS PLAY STORE -->
+                    <div id="tab-settings" class="adm-tab-content hidden space-y-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-5 rounded-2xl border border-slate-200">
+                            <div class="sm:col-span-2">
+                                <h4 class="font-bold text-slate-900">Dados do Administrador & Contacto</h4>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Nome da Plataforma</label>
+                                <input type="text" id="set-brand-name" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Contacto WhatsApp ADM (Ex: 835225410)</label>
+                                <input type="text" id="set-admin-phone" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Alterar Palavra-passe do Painel ADM (Opcional)</label>
+                                <input type="password" id="set-new-password" placeholder="Deixa em branco para manter a palavra-passe atual" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-3">
+                            <h4 class="font-bold text-slate-900">Links da Google Play Store (Por Aplicação)</h4>
+                            <div id="settings-playstore-inputs" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <!-- Inputs gerados via JS -->
+                            </div>
+                        </div>
+
+                        <div class="flex justify-end">
+                            <button onclick="saveGeneralSettings()" class="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-sm">
+                                Guardar Todas as Definições
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script Principal da Aplicação -->
+    <script>
+        /**
+         * ESTADO INICIAL DA APLICAÇÃO (Em Memória)
+         * Contém configurações de exemplo legítimas, dados do ADM Bento e links oficiais da Google Play Store.
+         */
+        const state = {
+            isAdminLoggedIn: false,
+            adminUsername: 'Tunnel de Moz Vpn', // Utilizador único autorizado
+            adminPassword: '123bent123', // Palavra-passe única configurada para acesso ao Painel ADM
+            whatsappClicks: 18,
+            filters: {
+                search: '',
+                operator: 'ALL',
+                app: 'ALL',
+                price: 'ALL'
+            },
+            settings: {
+                brandName: 'Tunnel de Moz VPN',
+                adminName: 'ADM Bento',
+                adminPhone: '835225410',
+                adsTop: '',
+                adsBottom: '',
+                playStoreLinks: {
+                    'Dark Tunnel': 'https://play.google.com/store/apps/details?id=net.darktunnel.app',
+                    'Astro VPN': 'https://play.google.com/store/apps/details?id=com.astrovpn.app',
+                    'WyrVPN Lite': 'https://play.google.com/store/apps/details?id=com.wyrvpn.lite',
+                    'HTTP Injector': 'https://play.google.com/store/apps/details?id=com.evozi.injector',
+                    'BD NET': 'https://play.google.com/store/apps/details?id=com.bdnet.vpn',
+                    'TLS Tunnel': 'https://play.google.com/store/apps/details?id=com.tlsvpn.tlstunnel'
+                }
+            },
+            files: [
+                {
+                    id: 'vpn-1',
+                    title: 'Vodacom Moz Turbo #01',
+                    operator: 'Vodacom',
+                    app: 'Dark Tunnel',
+                    type: 'FREE',
+                    price: 0,
+                    validity: '7 Dias • SSH / SSL',
+                    description: 'Configuração otimizada para navegação segura e estável na rede Vodacom Moçambique. Ideal para redes sociais e navegação diária.',
+                    downloads: 342,
+                    fileName: 'Vodacom_Moz_Turbo_01.dark',
+                    fileContent: '# Tunnel de Moz VPN - Configuração Oficial\n# Operadora: Vodacom\n# App: Dark Tunnel\n# Estado: Ligação Segura Autorizada\nSERVER=mz01.tunneldemoz.net:443\nPROTOCOL=SSL/TLS\n'
+                },
+                {
+                    id: 'vpn-2',
+                    title: 'Tmcel Super Speed VIP',
+                    operator: 'Tmcel',
+                    app: 'HTTP Injector',
+                    type: 'PAID',
+                    price: 50,
+                    validity: '30 Dias • Servidor Privado',
+                    description: 'Servidor dedicado de baixa latência para Tmcel. Excelente estabilidade para vídeos em HD, chamadas e downloads.',
+                    downloads: 189,
+                    fileName: 'Tmcel_Super_Speed_VIP.ehi',
+                    fileContent: ''
+                },
+                {
+                    id: 'vpn-3',
+                    title: 'Vodacom Gaming & Stream VIP',
+                    operator: 'Vodacom',
+                    app: 'TLS Tunnel',
+                    type: 'PAID',
+                    price: 75,
+                    validity: '30 Dias • Alta Velocidade',
+                    description: 'Ligação encriptada de alta performance com largura de banda ilimitada no servidor privado Tunnel de Moz.',
+                    downloads: 274,
+                    fileName: 'Vodacom_Gaming_VIP.tls',
+                    fileContent: ''
+                },
+                {
+                    id: 'vpn-4',
+                    title: 'Tmcel Lite Connect Free',
+                    operator: 'Tmcel',
+                    app: 'WyrVPN Lite',
+                    type: 'FREE',
+                    price: 0,
+                    validity: '5 Dias • UDP / TCP',
+                    description: 'Ficheiro leve e rápido para WyrVPN Lite na rede Tmcel. Fácil de importar e conectar com apenas um clique.',
+                    downloads: 156,
+                    fileName: 'Tmcel_Lite_Connect.wyr',
+                    fileContent: '# Tunnel de Moz VPN - Configuração Oficial\n# Operadora: Tmcel\n# App: WyrVPN Lite\nHOST=mz-tmcel.tunneldemoz.net\nPORT=8080\n'
+                },
+                {
+                    id: 'vpn-5',
+                    title: 'Vodacom Astro Secure #04',
+                    operator: 'Vodacom',
+                    app: 'Astro VPN',
+                    type: 'FREE',
+                    price: 0,
+                    validity: '7 Dias • TLS 1.3',
+                    description: 'Proteção de privacidade e túnel encriptado para Astro VPN. Compatível com todas as versões recentes da aplicação.',
+                    downloads: 215,
+                    fileName: 'Vodacom_Astro_Secure_04.astro',
+                    fileContent: '# Tunnel de Moz VPN - Astro VPN Config\n# Operadora: Vodacom\nENDPOINT=astro04.tunneldemoz.net:443\n'
+                },
+                {
+                    id: 'vpn-6',
+                    title: 'Tmcel BD NET Pro Mensal',
+                    operator: 'Tmcel',
+                    app: 'BD NET',
+                    type: 'PAID',
+                    price: 60,
+                    validity: '30 Dias • Multi-Login',
+                    description: 'Acesso prioritário ao servidor BD NET com reconexão automática e suporte técnico direto pelo ADM Bento.',
+                    downloads: 98,
+                    fileName: 'Tmcel_BDNET_Pro.bdnet',
+                    fileContent: ''
+                }
+            ],
+            tempUploadedFile: null
+        };
+
+        // Inicialização quando o documento estiver pronto
+        document.addEventListener('DOMContentLoaded', () => {
+            renderAll();
+        });
+
+        /**
+         * Renderiza todos os componentes visuais da interface
+         */
+        function renderAll() {
+            updateBrandUI();
+            renderFilesGrid();
+            renderPlayStoreGrid();
+            updatePublicStats();
+            renderAdsenseBlocks();
+            if (state.isAdminLoggedIn) {
+                renderAdminTable();
+                renderAdminStats();
+            }
+        }
+
+        /**
+         * Atualiza textos dinâmicos da marca e contacto
+         */
+        function updateBrandUI() {
+            document.getElementById('nav-brand-name').textContent = state.settings.brandName.toUpperCase();
+            document.getElementById('footer-brand-name').textContent = state.settings.brandName;
+            document.getElementById('footer-admin-phone').textContent = state.settings.adminPhone;
+            document.getElementById('cta-admin-phone').textContent = `+258 ${state.settings.adminPhone}`;
+            document.getElementById('admin-btn-label').textContent = state.isAdminLoggedIn ? 'Gerir Painel' : 'Painel ADM';
+        }
+
+        /**
+         * Atualiza os contadores da secção Hero
+         */
+        function updatePublicStats() {
+            const vodacomCount = state.files.filter(f => f.operator === 'Vodacom').length;
+            const tmcelCount = state.files.filter(f => f.operator === 'Tmcel').length;
+            const totalDownloads = state.files.reduce((acc, f) => acc + f.downloads, 0);
+
+            document.getElementById('stat-vodacom-count').textContent = `${vodacomCount} ficheiro${vodacomCount !== 1 ? 's' : ''}`;
+            document.getElementById('stat-tmcel-count').textContent = `${tmcelCount} ficheiro${tmcelCount !== 1 ? 's' : ''}`;
+            document.getElementById('stat-total-downloads').textContent = totalDownloads.toLocaleString('pt-PT');
+        }
+
+        /**
+         * Filtra e renderiza os cartões de ficheiros VPN
+         */
+        function renderFilesGrid() {
+            const grid = document.getElementById('files-grid');
+            const emptyState = document.getElementById('empty-state');
+            const searchTerm = state.filters.search.toLowerCase().trim();
+
+            const filtered = state.files.filter(file => {
+                const matchSearch = !searchTerm ||
+                    file.title.toLowerCase().includes(searchTerm) ||
+                    file.app.toLowerCase().includes(searchTerm) ||
+                    file.operator.toLowerCase().includes(searchTerm) ||
+                    file.description.toLowerCase().includes(searchTerm);
+
+                const matchOp = state.filters.operator === 'ALL' || file.operator === state.filters.operator;
+                const matchApp = state.filters.app === 'ALL' || file.app === state.filters.app;
+                const matchPrice = state.filters.price === 'ALL' || file.type === state.filters.price;
+
+                return matchSearch && matchOp && matchApp && matchPrice;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(file => {
+                const isVodacom = file.operator === 'Vodacom';
+                const opBadgeClass = isVodacom
+                    ? 'bg-red-50 text-red-700 border-red-200'
+                    : 'bg-amber-50 text-amber-700 border-amber-200';
+                const opDotClass = isVodacom ? 'bg-red-600' : 'bg-amber-500';
+
+                const isFree = file.type === 'FREE';
+                const priceBadge = isFree
+                    ? `<span class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800">GRATUITO</span>`
+                    : `<span class="px-3 py-1 rounded-full text-xs font-extrabold bg-blue-100 text-blue-800">${file.price} MZN</span>`;
+
+                const actionButton = isFree
+                    ? `<button onclick="downloadFreeFile('${file.id}')" class="w-full py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-sm flex items-center justify-center gap-2 transition-all">
+                            <i class="fa-solid fa-download"></i>
+                            <span>Descarregar Ficheiro</span>
+                       </button>`
+                    : `<button onclick="buyFileWhatsApp('${file.id}')" class="w-full py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm shadow-sm flex items-center justify-center gap-2 transition-all">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>Comprar (${file.price} MZN)</span>
+                       </button>`;
+
+                return `
+                    <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-md hover:border-blue-300 transition-all flex flex-col justify-between">
+                        <div>
+                            <!-- Topo do Cartão: Operadora e Preço -->
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-xs font-bold ${opBadgeClass}">
+                                    <span class="w-2 h-2 rounded-full ${opDotClass}"></span>
+                                    ${file.operator}
+                                </span>
+                                ${priceBadge}
+                            </div>
+
+                            <!-- Título e Aplicação -->
+                            <h3 class="text-lg font-extrabold text-slate-900 mb-1">${escapeHTML(file.title)}</h3>
+                            <div class="flex items-center gap-2 text-xs font-semibold text-blue-600 mb-3">
+                                <span class="bg-blue-50 px-2.5 py-0.5 rounded-md"><i class="fa-solid fa-mobile-screen mr-1"></i>${escapeHTML(file.app)}</span>
+                                ${file.validity ? `<span class="text-slate-400">• ${escapeHTML(file.validity)}</span>` : ''}
+                            </div>
+
+                            <!-- Descrição -->
+                            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                                ${escapeHTML(file.description)}
+                            </p>
+                        </div>
+
+                        <!-- Rodapé do Cartão: Downloads e Botão de Ação -->
+                        <div class="pt-4 border-t border-slate-100">
+                            <div class="flex items-center justify-between text-xs text-slate-500 mb-3">
+                                <span class="font-medium"><i class="fa-solid fa-cloud-arrow-down text-blue-500 mr-1"></i> ${file.downloads.toLocaleString('pt-PT')} downloads</span>
+                                <span class="truncate max-w-[140px] text-slate-400" title="${escapeHTML(file.fileName || '')}">${escapeHTML(file.fileName || 'config.vpn')}</span>
+                            </div>
+                            ${actionButton}
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        /**
+         * Renderiza a secção de links para a Google Play Store
+         */
+        function renderPlayStoreGrid() {
+            const container = document.getElementById('playstore-grid');
+            const apps = Object.keys(state.settings.playStoreLinks);
+
+            container.innerHTML = apps.map(appName => {
+                const url = state.settings.playStoreLinks[appName] || '#';
+                return `
+                    <a href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between p-4 rounded-2xl border border-slate-200 hover:border-blue-500 hover:bg-blue-50/40 transition-all">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-11 h-11 rounded-xl bg-blue-100 text-blue-700 group-hover:bg-blue-600 group-hover:text-white flex items-center justify-center text-lg transition-colors">
+                                <i class="fa-solid fa-shield-cat"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 text-sm group-hover:text-blue-700">${escapeHTML(appName)}</h4>
+                                <span class="text-xs text-slate-500 flex items-center gap-1 mt-0.5">
+                                    <i class="fa-brands fa-google-play text-emerald-600"></i> Google Play Store
+                                </span>
+                            </div>
+                        </div>
+                        <span class="w-8 h-8 rounded-full bg-slate-100 group-hover:bg-blue-600 group-hover:text-white flex items-center justify-center text-slate-500 text-xs transition-colors">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </span>
+                    </a>
+                `;
+            }).join('');
+        }
+
+        /**
+         * Controlos de Pesquisa e Filtros
+         */
+        function filterFiles() {
+            const searchVal = document.getElementById('search-input').value;
+            state.filters.search = searchVal;
+            state.filters.price = document.getElementById('price-filter').value;
+
+            const clearBtn = document.getElementById('clear-search-btn');
+            if (searchVal.length > 0) {
+                clearBtn.classList.remove('hidden');
+            } else {
+                clearBtn.classList.add('hidden');
+            }
+
+            renderFilesGrid();
+        }
+
+        function setOperatorFilter(op) {
+            state.filters.operator = op;
+            document.querySelectorAll('.op-btn').forEach(btn => {
+                if (btn.dataset.op === op) {
+                    btn.className = 'op-btn px-4 py-2 rounded-xl text-sm font-semibold bg-blue-600 text-white shadow-sm transition-all';
+                } else {
+                    btn.className = 'op-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-blue-400 transition-all';
+                }
+            });
+            renderFilesGrid();
+        }
+
+        function setAppFilter(app) {
+            state.filters.app = app;
+            document.querySelectorAll('.app-btn').forEach(btn => {
+                if (btn.dataset.app === app) {
+                    btn.className = 'app-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-white transition-all';
+                } else {
+                    btn.className = 'app-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-blue-50 transition-all';
+                }
+            });
+            renderFilesGrid();
+        }
+
+        function clearFilters() {
+            document.getElementById('search-input').value = '';
+            document.getElementById('price-filter').value = 'ALL';
+            state.filters = { search: '', operator: 'ALL', app: 'ALL', price: 'ALL' };
+            setOperatorFilter('ALL');
+            setAppFilter('ALL');
+            document.getElementById('clear-search-btn').classList.add('hidden');
+            renderFilesGrid();
+        }
+
+        /**
+         * Download de Ficheiros Gratuitos
+         */
+        function downloadFreeFile(fileId) {
+            const file = state.files.find(f => f.id === fileId);
+            if (!file) return;
+
+            file.downloads += 1;
+            updatePublicStats();
+            renderFilesGrid();
+            if (state.isAdminLoggedIn) {
+                renderAdminTable();
+                renderAdminStats();
+            }
+
+            // Gera o download real do ficheiro de configuração
+            const content = file.fileContent || `# Tunnel de Moz VPN\n# Ficheiro: ${file.title}\n# Operadora: ${file.operator}\n# Aplicação: ${file.app}\n`;
+            const blob = new Blob([content], { type: 'application/octet-stream' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = file.fileName || `${file.title.replace(/\s+/g, '_')}.vpn`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            showToast(`A descarregar "${file.title}"...`, 'success');
+        }
+
+        /**
+         * Compra via WhatsApp (Direcionado ao ADM Bento)
+         */
+        function buyFileWhatsApp(fileId) {
+            const file = state.files.find(f => f.id === fileId);
+            if (!file) return;
+
+            state.whatsappClicks += 1;
+            if (state.isAdminLoggedIn) renderAdminStats();
+
+            const phone = formatMozPhone(state.settings.adminPhone);
+            const message = `Olá *ADM Bento* (${state.settings.brandName})! 👋\n\nGostaria de comprar o seguinte ficheiro VPN:\n📌 *Ficheiro:* ${file.title}\n📡 *Operadora:* ${file.operator}\n📱 *Aplicação:* ${file.app}\n💰 *Valor:* ${file.price} MZN\n\nComo posso efetuar o pagamento?`;
+            
+            const waUrl = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+            showToast('A abrir conversa no WhatsApp com o ADM Bento...', 'info');
+        }
+
+        function contactAdminGeneral() {
+            state.whatsappClicks += 1;
+            if (state.isAdminLoggedIn) renderAdminStats();
+
+            const phone = formatMozPhone(state.settings.adminPhone);
+            const message = `Olá *ADM Bento*! Vim através do site *${state.settings.brandName}* e gostaria de obter informações sobre os ficheiros VPN.`;
+            const waUrl = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        function formatMozPhone(raw) {
+            const digits = raw.replace(/\D/g, '');
+            return digits.startsWith('258') ? digits : `258${digits}`;
+        }
+
+        /**
+         * =====================================================================
+         * LÓGICA DO PAINEL DE ADMINISTRAÇÃO
+         * =====================================================================
+         */
+        function openAdminModal() {
+            document.getElementById('admin-modal').classList.remove('hidden');
+            if (state.isAdminLoggedIn) {
+                document.getElementById('admin-login-box').classList.add('hidden');
+                document.getElementById('admin-dashboard-box').classList.remove('hidden');
+                populateAdminForms();
+            } else {
+                document.getElementById('admin-login-box').classList.remove('hidden');
+                document.getElementById('admin-dashboard-box').classList.add('hidden');
+                document.getElementById('login-error').classList.add('hidden');
+            }
+        }
+
+        function closeAdminModal() {
+            document.getElementById('admin-modal').classList.add('hidden');
+        }
+
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const user = document.getElementById('login-username').value.trim();
+            const pass = document.getElementById('login-password').value;
+            const errorBox = document.getElementById('login-error');
+
+            if (user !== state.adminUsername || pass !== state.adminPassword) {
+                errorBox.textContent = 'Credenciais inválidas. Acesso negado ao Painel ADM.';
+                errorBox.classList.remove('hidden');
+                return;
+            }
+
+            state.isAdminLoggedIn = true;
+            document.getElementById('login-password').value = '';
+            document.getElementById('admin-login-box').classList.add('hidden');
+            document.getElementById('admin-dashboard-box').classList.remove('hidden');
+            
+            updateBrandUI();
+            populateAdminForms();
+            renderAdminTable();
+            renderAdminStats();
+            showToast('Bem-vindo ao Painel de Administração!', 'success');
+        }
+
+        function logoutAdmin() {
+            state.isAdminLoggedIn = false;
+            updateBrandUI();
+            closeAdminModal();
+            showToast('Sessão de administrador terminada.', 'info');
+        }
+
+        function switchAdminTab(tabName) {
+            document.querySelectorAll('.adm-tab').forEach(btn => {
+                if (btn.dataset.tab === tabName) {
+                    btn.className = 'adm-tab px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold bg-white text-blue-600 border-t border-x border-slate-200';
+                } else {
+                    btn.className = 'adm-tab px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900';
+                }
+            });
+
+            document.querySelectorAll('.adm-tab-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+        }
+
+        /**
+         * Gestão de Ficheiros no Painel ADM (Adicionar, Editar, Eliminar)
+         */
+        function togglePriceInput() {
+            const type = document.getElementById('f-type').value;
+            const wrapper = document.getElementById('price-input-wrapper');
+            if (type === 'PAID') {
+                wrapper.classList.remove('hidden');
+                document.getElementById('f-price').required = true;
+            } else {
+                wrapper.classList.add('hidden');
+                document.getElementById('f-price').required = false;
+            }
+        }
+
+        function handleFileUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                state.tempUploadedFile = {
+                    name: file.name,
+                    content: e.target.result
+                };
+                const badge = document.getElementById('uploaded-file-badge');
+                badge.textContent = `Ficheiro carregado: ${file.name}`;
+                badge.classList.remove('hidden');
+            };
+            reader.readAsText(file);
+        }
+
+        function saveVpnFile(e) {
+            e.preventDefault();
+            const editId = document.getElementById('edit-file-id').value;
+            const title = document.getElementById('f-title').value.trim();
+            const operator = document.getElementById('f-operator').value;
+            const app = document.getElementById('f-app').value;
+            const type = document.getElementById('f-type').value;
+            const price = type === 'PAID' ? Number(document.getElementById('f-price').value || 50) : 0;
+            const validity = document.getElementById('f-validity').value.trim();
+            const description = document.getElementById('f-desc').value.trim();
+
+            if (editId) {
+                // Atualizar ficheiro existente
+                const index = state.files.findIndex(f => f.id === editId);
+                if (index !== -1) {
+                    state.files[index] = {
+                        ...state.files[index],
+                        title,
+                        operator,
+                        app,
+                        type,
+                        price,
+                        validity,
+                        description,
+                        fileName: state.tempUploadedFile ? state.tempUploadedFile.name : state.files[index].fileName,
+                        fileContent: state.tempUploadedFile ? state.tempUploadedFile.content : state.files[index].fileContent
+                    };
+                    showToast('Ficheiro atualizado com sucesso!', 'success');
+                }
+            } else {
+                // Criar novo ficheiro
+                const extMap = {
+                    'Dark Tunnel': '.dark',
+                    'Astro VPN': '.astro',
+                    'WyrVPN Lite': '.wyr',
+                    'HTTP Injector': '.ehi',
+                    'BD NET': '.bdnet',
+                    'TLS Tunnel': '.tls'
+                };
+                const defaultName = `${title.replace(/\s+/g, '_')}${extMap[app] || '.vpn'}`;
+
+                const newFile = {
+                    id: 'vpn-' + Date.now(),
+                    title,
+                    operator,
+                    app,
+                    type,
+                    price,
+                    validity,
+                    description,
+                    downloads: 0,
+                    fileName: state.tempUploadedFile ? state.tempUploadedFile.name : defaultName,
+                    fileContent: state.tempUploadedFile ? state.tempUploadedFile.content : `# Tunnel de Moz VPN\n# Servidor: ${title}\n# Operadora: ${operator}\n# App: ${app}\n`
+                };
+                state.files.unshift(newFile);
+                showToast('Novo ficheiro VPN publicado!', 'success');
+            }
+
+            resetFileForm();
+            renderAll();
+        }
+
+        function editVpnFile(id) {
+            const file = state.files.find(f => f.id === id);
+            if (!file) return;
+
+            document.getElementById('file-form-title').textContent = `Editar Ficheiro: ${file.title}`;
+            document.getElementById('cancel-edit-btn').classList.remove('hidden');
+            document.getElementById('edit-file-id').value = file.id;
+            document.getElementById('f-title').value = file.title;
+            document.getElementById('f-operator').value = file.operator;
+            document.getElementById('f-app').value = file.app;
+            document.getElementById('f-type').value = file.type;
+            togglePriceInput();
+            document.getElementById('f-price').value = file.price || '';
+            document.getElementById('f-validity').value = file.validity || '';
+            document.getElementById('f-desc').value = file.description;
+            
+            state.tempUploadedFile = null;
+            document.getElementById('uploaded-file-badge').classList.add('hidden');
+            switchAdminTab('files');
+        }
+
+        function deleteVpnFile(id) {
+            state.files = state.files.filter(f => f.id !== id);
+            renderAll();
+            showToast('Ficheiro eliminado.', 'info');
+        }
+
+        function resetFileForm() {
+            document.getElementById('vpn-file-form').reset();
+            document.getElementById('edit-file-id').value = '';
+            document.getElementById('file-form-title').textContent = 'Adicionar Novo Ficheiro VPN';
+            document.getElementById('cancel-edit-btn').classList.add('hidden');
+            document.getElementById('uploaded-file-badge').classList.add('hidden');
+            state.tempUploadedFile = null;
+            togglePriceInput();
+        }
+
+        function renderAdminTable() {
+            const tbody = document.getElementById('adm-files-table');
+            document.getElementById('adm-files-count').textContent = state.files.length;
+
+            tbody.innerHTML = state.files.map(file => `
+                <tr class="hover:bg-slate-50">
+                    <td class="py-3 px-4 font-semibold text-slate-900">${escapeHTML(file.title)}</td>
+                    <td class="py-3 px-4">
+                        <span class="px-2 py-0.5 rounded text-xs font-bold ${file.operator === 'Vodacom' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-700'}">
+                            ${file.operator}
+                        </span>
+                    </td>
+                    <td class="py-3 px-4 text-slate-600">${escapeHTML(file.app)}</td>
+                    <td class="py-3 px-4 font-semibold">${file.type === 'FREE' ? '<span class="text-emerald-600">Grátis</span>' : `${file.price} MZN`}</td>
+                    <td class="py-3 px-4 text-slate-600">${file.downloads}</td>
+                    <td class="py-3 px-4 text-right space-x-1">
+                        <button onclick="editVpnFile('${file.id}')" class="px-2.5 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-semibold" title="Editar">
+                            <i class="fa-solid fa-pen"></i>
+                        </button>
+                        <button onclick="deleteVpnFile('${file.id}')" class="px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 text-xs font-semibold" title="Eliminar">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        /**
+         * Estatísticas do Painel ADM
+         */
+        function renderAdminStats() {
+            const totalDownloads = state.files.reduce((acc, f) => acc + f.downloads, 0);
+            const freeCount = state.files.filter(f => f.type === 'FREE').length;
+            const paidCount = state.files.filter(f => f.type === 'PAID').length;
+
+            document.getElementById('adm-stat-downloads').textContent = totalDownloads;
+            document.getElementById('adm-stat-free').textContent = freeCount;
+            document.getElementById('adm-stat-paid').textContent = paidCount;
+            document.getElementById('adm-stat-whatsapp').textContent = state.whatsappClicks;
+
+            // Barras por Aplicação
+            const apps = ['Dark Tunnel', 'Astro VPN', 'WyrVPN Lite', 'HTTP Injector', 'BD NET', 'TLS Tunnel'];
+            const maxDl = Math.max(1, ...apps.map(app => state.files.filter(f => f.app === app).reduce((s, f) => s + f.downloads, 0)));
+
+            document.getElementById('app-stats-bars').innerHTML = apps.map(app => {
+                const dl = state.files.filter(f => f.app === app).reduce((s, f) => s + f.downloads, 0);
+                const pct = Math.round((dl / maxDl) * 100);
+                return `
+                    <div>
+                        <div class="flex justify-between text-xs font-semibold mb-1">
+                            <span class="text-slate-700">${app}</span>
+                            <span class="text-blue-600">${dl} downloads</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="h-full bg-blue-600 rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        /**
+         * Google AdSense & Definições Gerais
+         */
+        function populateAdminForms() {
+            document.getElementById('ads-top-code').value = state.settings.adsTop;
+            document.getElementById('ads-bottom-code').value = state.settings.adsBottom;
+            document.getElementById('set-brand-name').value = state.settings.brandName;
+            document.getElementById('set-admin-phone').value = state.settings.adminPhone;
+
+            const psContainer = document.getElementById('settings-playstore-inputs');
+            psContainer.innerHTML = Object.entries(state.settings.playStoreLinks).map(([app, url]) => `
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">${escapeHTML(app)}</label>
+                    <input type="url" data-ps-app="${escapeHTML(app)}" value="${escapeHTML(url)}" class="ps-url-input w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+                </div>
+            `).join('');
+        }
+
+        function saveAdsenseSettings() {
+            state.settings.adsTop = document.getElementById('ads-top-code').value.trim();
+            state.settings.adsBottom = document.getElementById('ads-bottom-code').value.trim();
+            renderAdsenseBlocks();
+            showToast('Configurações do Google AdSense atualizadas!', 'success');
+        }
+
+        function renderAdsenseBlocks() {
+            const topWrap = document.getElementById('adsense-top-wrapper');
+            const topCont = document.getElementById('adsense-top-container');
+            const botWrap = document.getElementById('adsense-bottom-wrapper');
+            const botCont = document.getElementById('adsense-bottom-container');
+
+            if (state.settings.adsTop) {
+                topWrap.classList.remove('hidden');
+                topCont.innerHTML = state.settings.adsTop;
+            } else {
+                topWrap.classList.add('hidden');
+            }
+
+            if (state.settings.adsBottom) {
+                botWrap.classList.remove('hidden');
+                botCont.innerHTML = state.settings.adsBottom;
+            } else {
+                botWrap.classList.add('hidden');
+            }
+        }
+
+        function saveGeneralSettings() {
+            state.settings.brandName = document.getElementById('set-brand-name').value.trim() || 'Tunnel de Moz VPN';
+            state.settings.adminPhone = document.getElementById('set-admin-phone').value.trim() || '835225410';
+
+            const newPass = document.getElementById('set-new-password').value;
+            if (newPass && newPass.length >= 4) {
+                state.adminPassword = newPass;
+                document.getElementById('set-new-password').value = '';
+            }
+
+            document.querySelectorAll('.ps-url-input').forEach(input => {
+                const app = input.dataset.psApp;
+                state.settings.playStoreLinks[app] = input.value.trim();
+            });
+
+            renderAll();
+            showToast('Definições e links da Play Store guardados!', 'success');
+        }
+
+        /**
+         * Utilitários: Toast Notification e Escape HTML
+         */
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bgClass = type === 'success' ? 'bg-emerald-600' : type === 'error' ? 'bg-red-600' : 'bg-slate-900';
+            
+            toast.className = `${bgClass} text-white px-4 py-3 rounded-xl shadow-lg text-sm font-semibold flex items-center gap-2.5 transform transition-all duration-300 translate-y-2 opacity-0`;
+            toast.innerHTML = `<i class="fa-solid ${type === 'success' ? 'fa-circle-check' : 'fa-circle-info'}"></i><span>${escapeHTML(message)}</span>`;
+            
+            container.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        function escapeHTML(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+    </script>
+</body>
+</html>
